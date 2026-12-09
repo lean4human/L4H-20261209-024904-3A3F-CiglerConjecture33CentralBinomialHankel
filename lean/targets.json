@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-024904-3A3F-CiglerConjecture33CentralBinomialHankel",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $m\\ge 0$, is there a symmetric polynomial $V_m(x,2,1)$ with positive coefficients such that\n$$\nD_m(x,2,1)=\\frac{V_m(x,2,1)}{(1-x)^{\\binom m2+1}},\n\\qquad\n\\deg_x V_m(x,2,1)=\\binom{m-1}{2}+1\\quad\\text{for }m>0?\n$$\nThe identity is in the ring of real formal power series in $x$. Symmetry means that the coefficients of $x^i$ and $x^{d-i}$ agree for each $0\\le i\\le d$, where $d=\\deg_x V_m$.\n\nThe paper lists the first four numerators as $1$, $1+x$, $1+6x+x^2$, and $1+28x+70x^2+28x^3+x^4$, for $m=1,2,3,4$ respectively.\n",
+          "title": "Cigler’s Conjecture 3.3 on Hankel series of central binomial coefficients",
+          "value": "The conjecture asks for an explicit rational form for the normalized shifted Hankel determinants of central binomial coefficients. Its denominator specifies a recurrence in the matrix size, and its numerator conditions specify the degree and symmetry of the initial data."
+        },
+        "zh": {
+          "statement": "是否对每个整数 $m\\ge 0$，都存在系数为正的对称多项式 $V_m(x,2,1)$，使得\n$$\nD_m(x,2,1)=\\frac{V_m(x,2,1)}{(1-x)^{\\binom m2+1}},\n\\qquad\n\\deg_x V_m(x,2,1)=\\binom{m-1}{2}+1\\quad\\text{对 }m>0\\text{ 成立}？\n$$\n等式在关于 $x$ 的实系数形式幂级数环中理解。对称是指令 $d=\\deg_x V_m$ 后，对每个 $0\\le i\\le d$，$x^i$ 与 $x^{d-i}$ 的系数相等。\n\n原文给出的前四个分子依次为 $1$、$1+x$、$1+6x+x^2$ 和 $1+28x+70x^2+28x^3+x^4$，分别对应 $m=1,2,3,4$。",
+          "title": "Cigler 猜想 3.3：中心二项式系数的 Hankel 行列式生成级数",
+          "value": "猜想要求给出中心二项式系数的归一化移位 Hankel 行列式生成级数的显式有理式。分母给出关于矩阵阶数的递推关系，分子条件则规定初值所确定的多项式的次数和对称性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "§3.2, p. 13, Conjecture 3.3, equation (3.15) and the numerator conditions immediately below it. 第 3.2 节第 13 页，猜想 3.3、式 (3.15) 及其后的分子条件。",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler posed the conjecture and gave the first four numerator examples, including the constant numerator at shift one.",
+        "revision": "4679e550971f1770fbcd1ce6632ea7e6b5726a8f",
+        "sha256": "a307f4b0c7173d2d8319fbf5dc65a59230f3a6e1d2ef132e3690667a1791c8a0"
+      },
+      "state": "preparing",
+      "target_digest": "1d3d691a8d69e21bbfb62f715bc6138627b02b21b08c1ebe531d2eeee842d23e"
+    }
+  }
 }
