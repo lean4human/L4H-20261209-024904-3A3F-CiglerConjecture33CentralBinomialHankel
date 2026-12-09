@@ -24,6 +24,30 @@
           "value": "猜想要求给出中心二项式系数的归一化移位 Hankel 行列式生成级数的显式有理式。分母给出关于矩阵阶数的递推关系，分子条件则规定初值所确定的多项式的次数和对称性。"
         }
       },
+      "review": {
+        "boundary_cases": "At m=n=0 the determinant is 1/2. The normalization leaves the constant coefficient 1/2 at m=0 and 1 at positive shifts. The degree restriction includes m=1.",
+        "correspondence": {
+          "conclusion": "Each shifted normalized series is asserted to have the denominator in (3.15) and a symmetric positive polynomial numerator of the printed degree.",
+          "correspondence": "The denominator is invertible in real formal power series because its constant coefficient is 1. The Lean power series identity therefore expresses the original fraction identity.",
+          "definitions": "The unrestricted path moment uses the sum (3.11), the size-n Hankel determinant uses m+i+j, and the normalizing coefficient is the explicit quotient in (3.13).",
+          "hypotheses": "The shifts are natural numbers, with the exact numerator degree asserted at positive shifts. The fixed specialization is (t,s)=(2,1).",
+          "reviewer": "site-review-t1NTMi58NCquVRg_fKULZzDHx2-ECfu9-zX3MU9qEz0",
+          "scope": "The complete conjecture as printed, including the degree at m=1. Equation (3.14) is the separate generic trinomial conjecture.",
+          "source_statement": "Johann Cigler, arXiv:2204.09910v4, §3.2, pp. 12–13, equations (3.11)–(3.15), Conjecture 3.3 and the numerator conditions."
+        },
+        "dependencies": "The frozen target uses Mathlib definitions of binomial coefficients, finite matrix determinants, polynomials and formal power series over the reals. Target and disproof compile at Lean 4.35.0 with the frozen Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Natural shifts and sizes, Fin n matrix indices, real polynomial numerators and real formal power series.",
+        "evidence": {
+          "audit_sha256": "f89460262230647cc6ebf47df63ca2f7956cccc129f23f10ae7ac3bcd0b2548d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5e255a7dd1d6b27f499a3c99c40201e12b9036daed97c35446dbef3cb818a777"
+        },
+        "nonvacuity": "At m=1, the first two normalized coefficients are both 1. Equation (3.15) then forces [x]V_1=0, whereas the exact degree requires it to be nonzero.",
+        "preparer": "site-publication-4679e550971f1770fbcd1ce6632ea7e6b5726a8f",
+        "reviewer": "site-review-t1NTMi58NCquVRg_fKULZzDHx2-ECfu9-zX3MU9qEz0",
+        "source_sha256": "a307f4b0c7173d2d8319fbf5dc65a59230f3a6e1d2ef132e3690667a1791c8a0",
+        "target_digest": "1d3d691a8d69e21bbfb62f715bc6138627b02b21b08c1ebe531d2eeee842d23e"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "4679e550971f1770fbcd1ce6632ea7e6b5726a8f",
         "sha256": "a307f4b0c7173d2d8319fbf5dc65a59230f3a6e1d2ef132e3690667a1791c8a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d3d691a8d69e21bbfb62f715bc6138627b02b21b08c1ebe531d2eeee842d23e"
     }
   }
