@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty path contributes T_0=1, and a single horizontal step gives T_1=t.",
+      "clause": "unrestricted-moments",
+      "conclusion": "This finite sum gives exactly T_n(t,s) in (3.11). At (2,1) it is the coefficient of z^n in (1+z)^(2n).",
+      "definitions": "Choose the 2j nonhorizontal positions, then the j up steps. The down and horizontal weights give s^j and t^(n−2j).",
+      "dependencies": "The frozen target uses Mathlib definitions of binomial coefficients, finite matrix determinants, polynomials and formal power series over the reals.",
+      "hypotheses": "The paths return to height zero and may visit negative heights. The final specialization takes t=2 and s=1.",
+      "nonvacuity": "At n=2, the horizontal pair and the two orders of opposite steps give t²+2s.",
+      "quantifiers": "All natural path lengths n and all integers j from zero through floor(n/2).",
+      "scope_and_credit": "Cigler, §3.1 p. 10 and §3.2 p. 12, weights and (3.11).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "d_0(0,t,s)=1/2 and d_m(0,t,s)=1 for m>0.",
+      "clause": "shift-and-size-zero",
+      "conclusion": "The finite determinant models the source definition and the empty determinant supplies size zero at positive shift.",
+      "definitions": "The Hankel entry with zero-based indices i,j is T_(m+i+j).",
+      "dependencies": "The frozen target uses Mathlib definitions of binomial coefficients, finite matrix determinants, polynomials and formal power series over the reals.",
+      "hypotheses": "The pair (m,n)=(0,0) has the source’s explicit exceptional value.",
+      "nonvacuity": "A size-one determinant is its only entry, so d_1(1,2,1)=2.",
+      "quantifiers": "All natural shifts m and sizes n. Both indices range over Fin n.",
+      "scope_and_credit": "Cigler, §3.2 p. 12, determinant paragraph after (3.12).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient is 1 for m>0 and 1/2 at m=0.",
+      "clause": "series-normalization",
+      "conclusion": "The coefficient of x^n matches the normalized Hankel determinant in (3.13).",
+      "definitions": "Equation (3.13) writes the normalizing factor 2d_0(n,t,s) explicitly as 2^n s^(n choose 2).",
+      "dependencies": "The frozen target uses Mathlib definitions of binomial coefficients, finite matrix determinants, polynomials and formal power series over the reals.",
+      "hypotheses": "The selected parameters (2,1) make each normalizing factor the positive real number 2^n.",
+      "nonvacuity": "At m=1, the size-zero and size-one coefficients are both 1.",
+      "quantifiers": "Every natural size n contributes one coefficient, including n=0.",
+      "scope_and_credit": "Cigler, §3.2 p. 12, equation (3.13).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the power is 1 and V_0=1/2. At m=1 the power is also 1.",
+      "clause": "specialized-fraction",
+      "conclusion": "Multiplication by the denominator is equivalent to the displayed quotient identity.",
+      "definitions": "The right side multiplies the specialized D_m by (1−X)^(m choose 2+1). The factor is a unit by its constant coefficient 1.",
+      "dependencies": "The frozen target uses Mathlib definitions of binomial coefficients, finite matrix determinants, polynomials and formal power series over the reals.",
+      "hypotheses": "Set t=2 and s=1 as in (3.15). Equality is in real formal power series.",
+      "nonvacuity": "The series has a nonzero constant coefficient at every shift, so every possible numerator is nonzero.",
+      "quantifiers": "Every natural shift m has its own proposed polynomial numerator V.",
+      "scope_and_credit": "Cigler, Conjecture 3.3, §3.2 p. 13, equation (3.15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive constant meets both requirements.",
+      "clause": "positive-symmetric-numerator",
+      "conclusion": "The numerator is palindromic and all its coefficients are positive.",
+      "definitions": "Symmetry pairs i with deg(V)−i. Positivity requires strict positivity of the coefficients through the top degree.",
+      "dependencies": "The frozen target uses Mathlib definitions of binomial coefficients, finite matrix determinants, polynomials and formal power series over the reals.",
+      "hypotheses": "The quotient identity implies V(0)>0 and gives a nonzero V, so natDegree is the ordinary polynomial degree.",
+      "nonvacuity": "Cigler’s V_2=1+x exemplifies strict positivity and symmetry.",
+      "quantifiers": "For each proposed numerator, every natural i from 0 through its degree is checked.",
+      "scope_and_credit": "Cigler, Conjecture 3.3, clauses after equation (3.15).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shift zero the degree condition is vacuous. At shift one the quotient identity forces [x]V_1=0, in conflict with degree 1.",
+      "clause": "printed-degree",
+      "conclusion": "The target retains the printed equality, including the value 1 at shift one.",
+      "definitions": "Natural subtraction agrees with m−1 for positive m, and the binomial coefficient is zero when its lower argument exceeds its upper argument.",
+      "dependencies": "The frozen target uses Mathlib definitions of binomial coefficients, finite matrix determinants, polynomials and formal power series over the reals.",
+      "hypotheses": "The exact degree condition depends only on m>0.",
+      "nonvacuity": "The printed example V_1=1 exhibits the same conflict. Computing the two coefficients of D_1 confirms the conflict independently of the example.",
+      "quantifiers": "The degree requirement applies to every positive shift m, including 1.",
+      "scope_and_credit": "Johann Cigler posed Conjecture 3.3 and listed its first four examples in arXiv:2204.09910v4, dated 22 June 2022. The formal disproof verifies the shift-one conflict by direct coefficient computation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e255a7dd1d6b27f499a3c99c40201e12b9036daed97c35446dbef3cb818a777",
+  "repository": "lean4human/L4H-20261209-024904-3A3F-CiglerConjecture33CentralBinomialHankel",
+  "reviewer_operation": "site-review-t1NTMi58NCquVRg_fKULZzDHx2-ECfu9-zX3MU9qEz0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The bilingual publication and frozen Lean proposition preserve the unrestricted moments, Hankel shifts and size-zero conventions of (3.11)–(3.13), the specialization (2,1), the denominator exponent, and each printed condition on the numerator in (3.15). The examples are attributed to the author. The m=1 example conflicts with the exact printed degree, which is preserved verbatim in scope.",
+  "source_digest": "a307f4b0c7173d2d8319fbf5dc65a59230f3a6e1d2ef132e3690667a1791c8a0",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "\\sum_{j=0}^{\\lfloor n/2\\rfloor}\\binom n{2j}\\binom{2j}j t^{n-2j}s^j",
+      "id": "unrestricted-moments",
+      "lean_fragment": "∑ j ∈ Finset.range (n / 2 + 1),\n    (n.choose (2 * j) : ℝ) * ((2 * j).choose j : ℝ) * t ^ (n - 2 * j) * s ^ j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At size zero set $d_m(0,t,s)=1$ for $m>0$ and $d_0(0,t,s)=\\tfrac12$.",
+      "id": "shift-and-size-zero",
+      "lean_fragment": "if m = 0 ∧ n = 0 then 1 / 2 else\n    (Matrix.of fun i j : Fin n => trinomialMoment (m + i + j) t s).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{n\\ge 0}\\frac{d_m(n,t,s)}{2^n s^{\\binom n2}}x^n.",
+      "id": "series-normalization",
+      "lean_fragment": "PowerSeries.mk fun n => hankelDet m n t s / (2 ^ n * s ^ n.choose 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D_m(x,2,1)=\\frac{V_m(x,2,1)}{(1-x)^{\\binom m2+1}}",
+      "id": "specialized-fraction",
+      "lean_fragment": "∀ m : ℕ, ∃ V : Polynomial ℝ,\n    (V : PowerSeries ℝ) = (1 - PowerSeries.X) ^ (m.choose 2 + 1) *\n      CiglerConjecture33.normalizedSeries m 2 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a symmetric polynomial $V_m(x,2,1)$ with positive coefficients",
+      "id": "positive-symmetric-numerator",
+      "lean_fragment": "(∀ i ≤ V.natDegree, V.coeff i = V.coeff (V.natDegree - i)) ∧\n    (∀ i ≤ V.natDegree, 0 < V.coeff i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\deg_x V_m(x,2,1)=\\binom{m-1}{2}+1\\quad\\text{for }m>0?",
+      "id": "printed-degree",
+      "lean_fragment": "(0 < m → V.natDegree = (m - 1).choose 2 + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4679e550971f1770fbcd1ce6632ea7e6b5726a8f",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture 3.3 specifies the denominator and asks for a symmetric positive numerator of an exact degree. At shift one the coefficient of x in that numerator is zero, contradicting the printed degree.",
+      "credit": "Johann Cigler posed Conjecture 3.3 and listed its first four examples in arXiv:2204.09910v4, dated 22 June 2022. The formal disproof verifies the shift-one conflict by direct coefficient computation.",
+      "motivation": "A rational generating function of fixed denominator would give a recurrence in the matrix size for each shift of the central binomial Hankel determinants.",
+      "statement": "For every integer $m\\ge 0$, is there a symmetric polynomial $V_m(x,2,1)$ with positive coefficients such that\n$$\nD_m(x,2,1)=\\frac{V_m(x,2,1)}{(1-x)^{\\binom m2+1}},\n\\qquad\n\\deg_x V_m(x,2,1)=\\binom{m-1}{2}+1\\quad\\text{for }m>0?\n$$\nThe identity is in the ring of real formal power series in $x$. Symmetry means that the coefficients of $x^i$ and $x^{d-i}$ agree for each $0\\le i\\le d$, where $d=\\deg_x V_m$.\n\nThe paper lists the first four numerators as $1$, $1+x$, $1+6x+x^2$, and $1+28x+70x^2+28x^3+x^4$, for $m=1,2,3,4$ respectively.\n",
+      "title": "Cigler’s Conjecture 3.3 on Hankel series of central binomial coefficients"
+    },
+    "zh": {
+      "contribution": "猜想 3.3 指定分母，并要求分子对称、系数为正且满足精确次数公式。移位为 1 时，等式迫使一次项系数为零，与原文的次数要求矛盾。",
+      "credit": "Johann Cigler 在 2022 年 6 月 22 日发布的 arXiv:2204.09910v4 提出猜想 3.3 并列出前四个分子例子。形式化否证直接计算系数，核实了移位为 1 时的矛盾。",
+      "motivation": "固定分母的有理生成级数可以给出中心二项式系数的移位 Hankel 行列式关于矩阵阶数的递推关系。",
+      "statement": "是否对每个整数 $m\\ge 0$，都存在系数为正的对称多项式 $V_m(x,2,1)$，使得\n$$\nD_m(x,2,1)=\\frac{V_m(x,2,1)}{(1-x)^{\\binom m2+1}},\n\\qquad\n\\deg_x V_m(x,2,1)=\\binom{m-1}{2}+1\\quad\\text{对 }m>0\\text{ 成立}？\n$$\n等式在关于 $x$ 的实系数形式幂级数环中理解。对称是指令 $d=\\deg_x V_m$ 后，对每个 $0\\le i\\le d$，$x^i$ 与 $x^{d-i}$ 的系数相等。\n\n原文给出的前四个分子依次为 $1$、$1+x$、$1+6x+x^2$ 和 $1+28x+70x^2+28x^3+x^4$，分别对应 $m=1,2,3,4$。",
+      "title": "Cigler 猜想 3.3：中心二项式系数的 Hankel 行列式生成级数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-024904-3A3F-CiglerConjecture33CentralBinomialHankel",
+  "review_scope": {
+    "boundary_cases": "At m=n=0 the determinant is 1/2. The normalization leaves the constant coefficient 1/2 at m=0 and 1 at positive shifts. The degree restriction includes m=1.",
+    "correspondence": {
+      "conclusion": "Each shifted normalized series is asserted to have the denominator in (3.15) and a symmetric positive polynomial numerator of the printed degree.",
+      "correspondence": "The denominator is invertible in real formal power series because its constant coefficient is 1. The Lean power series identity therefore expresses the original fraction identity.",
+      "definitions": "The unrestricted path moment uses the sum (3.11), the size-n Hankel determinant uses m+i+j, and the normalizing coefficient is the explicit quotient in (3.13).",
+      "hypotheses": "The shifts are natural numbers, with the exact numerator degree asserted at positive shifts. The fixed specialization is (t,s)=(2,1).",
+      "reviewer": "site-review-t1NTMi58NCquVRg_fKULZzDHx2-ECfu9-zX3MU9qEz0",
+      "scope": "The complete conjecture as printed, including the degree at m=1. Equation (3.14) is the separate generic trinomial conjecture.",
+      "source_statement": "Johann Cigler, arXiv:2204.09910v4, §3.2, pp. 12–13, equations (3.11)–(3.15), Conjecture 3.3 and the numerator conditions."
+    },
+    "dependencies": "The frozen target uses Mathlib definitions of binomial coefficients, finite matrix determinants, polynomials and formal power series over the reals. Target and disproof compile at Lean 4.35.0 with the frozen Mathlib revision 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Natural shifts and sizes, Fin n matrix indices, real polynomial numerators and real formal power series.",
+    "nonvacuity": "At m=1, the first two normalized coefficients are both 1. Equation (3.15) then forces [x]V_1=0, whereas the exact degree requires it to be nonzero.",
+    "preparer": "site-publication-4679e550971f1770fbcd1ce6632ea7e6b5726a8f",
+    "reviewer": "site-review-t1NTMi58NCquVRg_fKULZzDHx2-ECfu9-zX3MU9qEz0",
+    "source_sha256": "a307f4b0c7173d2d8319fbf5dc65a59230f3a6e1d2ef132e3690667a1791c8a0",
+    "target_digest": "1d3d691a8d69e21bbfb62f715bc6138627b02b21b08c1ebe531d2eeee842d23e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "§3.2, p. 13, Conjecture 3.3, equation (3.15) and the numerator conditions immediately below it. 第 3.2 节第 13 页，猜想 3.3、式 (3.15) 及其后的分子条件。",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler posed the conjecture and gave the first four numerator examples, including the constant numerator at shift one.",
+    "revision": "4679e550971f1770fbcd1ce6632ea7e6b5726a8f",
+    "sha256": "a307f4b0c7173d2d8319fbf5dc65a59230f3a6e1d2ef132e3690667a1791c8a0"
+  },
+  "source_digest": "a307f4b0c7173d2d8319fbf5dc65a59230f3a6e1d2ef132e3690667a1791c8a0",
+  "sources": {
+    "README.md": {
+      "sha256": "a307f4b0c7173d2d8319fbf5dc65a59230f3a6e1d2ef132e3690667a1791c8a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen scoped BigOperators\n\n/-- Equation (3.11) counts all returning paths, with weights `1`, `t`, `s`\nfor up, horizontal, and down steps. No height restriction is imposed. -/\nnoncomputable def CiglerConjecture33.trinomialMoment (n : ℕ) (t s : ℝ) : ℝ :=\n  ∑ j ∈ Finset.range (n / 2 + 1),\n    (n.choose (2 * j) : ℝ) * ((2 * j).choose j : ℝ) * t ^ (n - 2 * j) * s ^ j\n\n/-- The shifted Hankel determinant with the exceptional unshifted size-zero value. -/\nnoncomputable def CiglerConjecture33.hankelDet (m n : ℕ) (t s : ℝ) : ℝ :=\n  if m = 0 ∧ n = 0 then 1 / 2 else\n    (Matrix.of fun i j : Fin n => trinomialMoment (m + i + j) t s).det\n\n/-- Equation (3.13), used in the conjecture at `t = 2` and `s = 1`. -/\nnoncomputable def CiglerConjecture33.normalizedSeries (m : ℕ) (t s : ℝ) : PowerSeries ℝ :=\n  PowerSeries.mk fun n => hankelDet m n t s / (2 ^ n * s ^ n.choose 2)\n\n/-- The fraction identity of Conjecture 3.3 and its printed conditions on the numerator.\nThe denominator is `1` at `x = 0`, so the identity is written after multiplication. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, ∃ V : Polynomial ℝ,\n    (V : PowerSeries ℝ) = (1 - PowerSeries.X) ^ (m.choose 2 + 1) *\n      CiglerConjecture33.normalizedSeries m 2 1 ∧\n    (∀ i ≤ V.natDegree, V.coeff i = V.coeff (V.natDegree - i)) ∧\n    (∀ i ≤ V.natDegree, 0 < V.coeff i) ∧\n    (0 < m → V.natDegree = (m - 1).choose 2 + 1)\n",
+    "state": "preparing",
+    "target_digest": "1d3d691a8d69e21bbfb62f715bc6138627b02b21b08c1ebe531d2eeee842d23e"
+  },
+  "target_id": "proposition"
+}
